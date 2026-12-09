@@ -160,7 +160,11 @@ if (portrait && CSS.supports('animation-timeline: view()')) {
 
 function origemDaVisita() {
   const tags = ['facebook', 'whatsapp', 'instagram', 'linkedin', 'qr', 'email', 'google'];
-  const tag = new URLSearchParams(location.search).get('utm_source')?.toLowerCase();
+  const params = new URLSearchParams(location.search);
+  const tag = params.get('utm_source')?.toLowerCase();
+  if ((tag === 'facebook' || tag === 'instagram') && params.get('utm_medium') === 'paid_social' && params.get('utm_campaign') === 'lisboa2030_dez2026') {
+    return 'meta_pago_lisboa2030';
+  }
   if (tags.includes(tag)) return tag;
   if (!document.referrer) return 'desconhecida';
   const host = new URL(document.referrer).hostname;
